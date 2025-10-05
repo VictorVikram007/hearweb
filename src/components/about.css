@@ -1,0 +1,187 @@
+.about-us-page {
+  background: #fff;
+  min-height: 100vh;
+  /* ensure it covers full height */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Banner still stays above, image not affected */
+.about-hero-video-section {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  /* keep banner transparent so image shows */
+}
+
+.hero-video-content {
+  position: relative;
+  height: 50vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  font-family: 'Poppins', sans-serif;
+  z-index: 0;
+  /* ensures content layers are above image */
+}
+
+.hero-background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50vh;
+  object-fit: cover;
+  z-index: 0;
+  /* instead of -2 */
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  /* top:0; right:0; bottom:0; left:0; */
+  background: rgba(0, 0, 0, 0.6);
+  /* black with 40% opacity */
+  z-index: 1;
+  /* sits above image but below text */
+}
+
+.hero-left-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  /* above overlay */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* vertical center */
+  align-items: center;
+  /* horizontal center */
+  text-align: center;
+  padding: 0 2rem;
+  background: none;
+  /* no extra background */
+}
+
+/* Heading */
+.hero-left-gradient h1 {
+  font-weight: 600;
+  font-size: 2.8rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+/* Paragraph */
+.hero-left-gradient p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #eaeaea;
+  max-width: 600px;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.hero-left-gradient h1 {
+  font-weight: 600;
+  font-size: 2.8rem;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+
+/* 📱 Mobile Hero Adjustments */
+@media (max-width: 768px) {
+
+  .hero-video-content,
+  .hero-background-image {
+    height: 35vh;
+    /* smaller hero */
+    min-height: 180px;
+  }
+
+  .hero-left-gradient {
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  .hero-left-gradient h1 {
+    font-size: 2rem;
+  }
+
+  .hero-left-gradient p {
+    font-size: 0.95rem;
+  }
+
+  .hero-right {
+    display: none;
+  }
+}
+
+/* ✅ ABOUT SECTION */
+.about-section {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  height: 50vh;
+  min-height: 300px;
+}
+
+.about-mission {
+  font-family: "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: normal;
+  color: #fff;
+  line-height: 1.5;
+  text-align: left;
+  margin-top: 0.5rem;
+  max-width: 90%;
+  word-wrap: break-word;
+}
+
+.about-mission .first-letter {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* 📱 Mobile About Adjustments */
+@media (max-width: 768px) {
+  .about-section {
+    height: 25vh;
+    /* reasonable height */
+    min-height: 200px;
+    background-position: center top;
+    overflow: hidden;
+  }
+
+  .about-section h1,
+  .about-section h2,
+  .about-section p {
+    margin: 10px auto;
+    max-width: 90%;
+    text-align: center;
+  }
+
+  .about-section .milestone {
+    text-align: center;
+    margin: 20px auto;
+    padding: 10px;
+  }
+
+  .about-section .milestone h3 {
+    font-size: 1.2rem;
+    color: #0a0a8c;
+  }
+
+  .about-section .milestone p {
+    font-size: 0.95rem;
+  }
+
+  .about-section .milestone .year {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #e63946;
+  }
+}
+
+
