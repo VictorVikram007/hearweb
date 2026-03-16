@@ -15,7 +15,7 @@ const Navbar = () => {
   const searchRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
-  const { user, isGuest } = useAuth();
+  const { user, isGuest, signOut } = useAuth();
 
   const pathname = location.pathname;
 
@@ -82,10 +82,27 @@ const Navbar = () => {
         {showHamburger && (
           <li>
             <span 
-              onClick={handleUserClick}
+              onClick={() => {
+                handleUserClick();
+                setMenuOpen(false);
+              }}
               style={{ cursor: 'pointer', color: 'inherit', textDecoration: 'none' }}
             >
-              Profile
+              {user ? 'My Account' : 'Login'}
+            </span>
+          </li>
+        )}
+        {showHamburger && user && (
+          <li>
+            <span 
+              onClick={async () => {
+                await signOut();
+                setMenuOpen(false);
+                navigate('/');
+              }}
+              style={{ cursor: 'pointer', color: 'inherit', textDecoration: 'none' }}
+            >
+              Sign Out
             </span>
           </li>
         )}
@@ -138,7 +155,15 @@ const Navbar = () => {
               </div>
               <div className="dropdown-links">
                 <span 
-                  onClick={handleUserClick}
+                  onClick={() => {
+                    if (user) {
+                      navigate('/profile');
+                      setDropdownOpen(false);
+                    } else {
+                      navigate('/login');
+                      setDropdownOpen(false);
+                    }
+                  }}
                   style={{ 
                     cursor: 'pointer', 
                     display: 'flex', 
@@ -151,10 +176,31 @@ const Navbar = () => {
                   <UserCircle size={16} />
                   <span style={{ marginLeft: '8px' }}>My Account</span>
                 </span>
-                <Link to="/login">
-                  <ArrowRightToLine size={16} />
-                  <span>Sign In</span>
-                </Link>
+                {user ? (
+                  <span 
+                    onClick={async () => {
+                      await signOut();
+                      setDropdownOpen(false);
+                      navigate('/');
+                    }}
+                    style={{ 
+                      cursor: 'pointer', 
+                      display: 'flex', 
+                      alignItems: 'center', 
+                      padding: '8px 12px',
+                      color: 'inherit',
+                      textDecoration: 'none'
+                    }}
+                  >
+                    <ArrowRightToLine size={16} />
+                    <span>Sign Out</span>
+                  </span>
+                ) : (
+                  <Link to="/login">
+                    <ArrowRightToLine size={16} />
+                    <span>Sign In</span>
+                  </Link>
+                )}
               </div>
             </div>
           </div>

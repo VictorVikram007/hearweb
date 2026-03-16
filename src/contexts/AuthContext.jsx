@@ -17,31 +17,60 @@ export const AuthProvider = ({ children }) => {
   const [isGuest, setIsGuest] = useState(false);
 
   useEffect(() => {
-    // Get initial session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-      setLoading(false);
-      // If no user and no guest mode set, check localStorage
-      if (!session?.user) {
+    let subscription = null;
+
+    const initializeAuth = async () => {
+      try {
+        // Get initial session
+        const { data: { session }, error } = await supabase.auth.getSession();
+        
+        if (error) {
+          console.warn('Supabase auth error:', error);
+        }
+        
+        setUser(session?.user ?? null);
+        setLoading(false);
+        // If no user and no guest mode set, check localStorage
+        if (!session?.user) {
+          const guestMode = localStorage.getItem('guestMode') === 'true';
+          setIsGuest(guestMode);
+        }
+      } catch (error) {
+        console.error('Supabase auth initialization error:', error);
+        setLoading(false);
+        // Continue with guest mode if auth fails
         const guestMode = localStorage.getItem('guestMode') === 'true';
         setIsGuest(guestMode);
       }
-    });
 
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
-        setUser(session?.user ?? null);
-        setLoading(false);
-        // Clear guest mode when user logs in
-        if (session?.user) {
-          setIsGuest(false);
-          localStorage.removeItem('guestMode');
+      // Listen for auth changes
+      try {
+        const { data } = supabase.auth.onAuthStateChange(
+          async (event, session) => {
+            setUser(session?.user ?? null);
+            // Clear guest mode when user logs in
+            if (session?.user) {
+              setIsGuest(false);
+              localStorage.removeItem('guestMode');
+            }
+          }
+        );
+        
+        if (data?.subscription) {
+          subscription = data.subscription;
         }
+      } catch (error) {
+        console.error('Auth state change listener error:', error);
       }
-    );
+    };
 
-    return () => subscription.unsubscribe();
+    initializeAuth();
+
+    return () => {
+      if (subscription) {
+        subscription.unsubscribe();
+      }
+    };
   }, []);
 
   const signOut = async () => {
